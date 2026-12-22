@@ -1,0 +1,80 @@
+
+name: Update HDLBits Progress
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-progress:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Count Verilog solutions and update README
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+
+          readme = Path("README.md")
+          content = readme.read_text(encoding="utf-8")
+
+          # Count all Verilog solution files
+          solved = len(list(Path(".").rglob("*.v")))
+          target = 100
+
+          percentage = min(100, round(solved / target * 100))
+
+          # Generate a 20-character progress bar
+          width = 20
+          filled = round(width * percentage / 100)
+          bar = "█" * filled + "░" * (width - filled)
+
+          progress = (
+              f"**{solved} / {target} problems solved — "
+              f"{percentage}%**\n\n"
+              f"`{bar}`"
+          )
+
+          pattern = (
+              r"(<!-- PROGRESS_START -->)"
+              r".*?"
+              r"(<!-- PROGRESS_END -->)"
+          )
+
+          updated, count = re.subn(
+              pattern,
+              lambda m: f"{m.group(1)}\n{progress}\n{m.group(2)}",
+              content,
+              count=1,
+              flags=re.DOTALL
+          )
+
+          if count != 1:
+              raise RuntimeError("README progress markers not found.")
+
+          readme.write_text(updated, encoding="utf-8")
+          print(f"Progress updated: {solved}/{target} ({percentage}%)")
+          PY
+
+      - name: Commit and push README changes
+        run: |
+          if git diff --quiet; then
+            echo "No README changes."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add README.md
+          git commit -m "chore: update HDLBits progress"
+          git push
