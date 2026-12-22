@@ -10,7 +10,9 @@ to build a strong foundation in digital IC design.
 ## Progress
 
 <!-- PROGRESS_START -->
-**Progress will appear after the first GitHub Actions run.**
+**4 / 100 problems solved — 4%**
+
+`█░░░░░░░░░░░░░░░░░░░`
 <!-- PROGRESS_END -->
 
 **Target:** 100 Problems
