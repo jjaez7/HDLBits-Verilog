@@ -89,3 +89,7 @@ GitHub Actions automatically:
 ---
 
 **Learning by building. Designing by understanding.**
+
+git add .
+git commit -m "Add new HDLBits solution"
+git push
