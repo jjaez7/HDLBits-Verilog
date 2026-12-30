@@ -10,7 +10,7 @@ to build a strong foundation in digital IC design.
 ## Progress
 
 <!-- PROGRESS_START -->
-**18 / 100 problems solved — 18%**
+**21 / 100 problems solved — 21%**
 
 `████░░░░░░░░░░░░░░░░`
 <!-- PROGRESS_END -->
