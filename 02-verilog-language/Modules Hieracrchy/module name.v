@@ -3,6 +3,7 @@
 // They improve code readability and make modules easier to maintain.
 // Port order changes do not affect connections as long as port names remain the same.
 // It works fine even if you add a comma at the end of the definition.
+
 module top_module ( 
     input a, 
     input b, 
