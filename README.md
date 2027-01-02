@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/Redhook-project logo.png" alt="HDLBits Verilog logo" width="200">
+</p>
+
 # HDLBits - Verilog Digital Design
 
 My journey of learning digital circuit design through HDLBits and Verilog.
