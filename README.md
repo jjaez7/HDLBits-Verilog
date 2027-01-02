@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="assets/Redhook-project logo.png" alt="HDLBits Verilog logo" width="500">
+  <img src="assets/Redhook-project logo.png" alt="HDLBits Verilog logo" width="400">
 </p>
 
 # HDLBits - Verilog Digital Design
